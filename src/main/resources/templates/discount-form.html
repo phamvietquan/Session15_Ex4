@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập Nhật Giá Hàng Loạt</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { display: flex; gap: 40px; }
+        .form-container { width: 350px; padding: 20px; border: 1px solid #ccc; border-radius: 5px; height: fit-content; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 15px; background-color: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .alert { padding: 10px; margin-bottom: 15px; border-radius: 3px; }
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        table { border-collapse: collapse; width: 100%; min-width: 600px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .inactive { color: #999; }
+    </style>
+</head>
+<body>
+
+<h2>Chiến dịch Black Friday</h2>
+
+<div class="container">
+    <div class="form-container">
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <form action="/discount" method="post">
+            <div class="form-group">
+                <label for="categoryName">Tên Danh Mục:</label>
+                <input type="text" id="categoryName" name="categoryName" required placeholder="Ví dụ: Laptop">
+            </div>
+
+            <div class="form-group">
+                <label for="discountPercentage">Phần trăm giảm giá (%):</label>
+                <input type="number" step="0.1" id="discountPercentage" name="discountPercentage" required placeholder="Ví dụ: 15">
+            </div>
+
+            <button type="submit">Cập nhật giá hàng loạt</button>
+        </form>
+    </div>
+
+    <div>
+        <h3>Danh sách sản phẩm hiện tại</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên SP</th>
+                <th>Danh mục</th>
+                <th>Giá (VNĐ)</th>
+                <th>Trạng thái</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${products}" th:classappend="${product.status == 'INACTIVE'} ? 'inactive' : ''">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.category}"></td>
+                <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"></td>
+                <td th:text="${product.status}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
